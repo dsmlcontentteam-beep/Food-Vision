@@ -144,13 +144,4 @@ This repo includes a `render.yaml` blueprint. Connect the repo in the Render das
 
 Render sets the `PORT` environment variable automatically. When `PORT` is set, `app.py` listens on `0.0.0.0` at that port so Render can reach it. Without it, the app runs locally on `127.0.0.1:7860`.
 
-## Project structure
 
-```
-app.py              Gradio app entry point
-model.py            EfficientNet-B2 model builder
-effnetb2.pth        Trained model weights
-examples/           Sample images for the UI
-requirements.txt    Python dependencies
-render.yaml         Render deployment config
-```
