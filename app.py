@@ -37,5 +37,9 @@ demo = gr.Interface(
     description="Upload a photo and the model will classify it as pizza, steak, or sushi.",
 )
 
-# Render provides the port in the PORT variable
-demo.launch(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 7860)))
+if "PORT" in os.environ:
+    # On Render: listen on all network interfaces at the port Render provides
+    demo.launch(server_name="0.0.0.0", server_port=int(os.environ["PORT"]))
+else:
+    # On your computer: prints a clickable link, http://127.0.0.1:7860
+    demo.launch()
